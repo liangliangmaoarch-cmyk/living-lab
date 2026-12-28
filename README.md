@@ -6,6 +6,12 @@
 
 ![全屋视角与家具库](preview.jpg)
 
+## 手机扫码
+
+<a href="https://liangliangmaoarch-cmyk.github.io/living-lab/"><img src="qr.png" width="204" height="204" alt="扫码打开 Living Lab 全屋编辑器"></a>
+
+手机上长按家具图片即可拖入客厅。可下载 [高清二维码](qr.png) 或 [印刷用矢量二维码](qr.svg)。
+
 ## 从哪里开始
 
 - **换布局**　点画布左上角的「换布局」查看 11 个客厅方案，切换立体图和平面图进行比较。点「应用布局」才会更换场景，也能从「空白客厅」开始。切换后可撤销。
