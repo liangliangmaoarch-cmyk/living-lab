@@ -1,0 +1,905 @@
+<!doctype html>
+<html lang="zh-CN">
+<!-- Bundled three.js r172
+The MIT License
+
+Copyright © 2010-2024 three.js authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+-->
+<head>
+<meta charset="utf-8">
+<title>Living Lab · 客厅布置实验</title>
+<meta name="description" content="在全屋户型中直接拖放家具，布置 30.7 平方米的客厅。选配 51 个品牌的设计和多种基础款，共 2000 款家具。按 32 类浏览，试摆家具、定制客厅材质、自由调色、保存和分享方案。">
+<meta property="og:title" content="Living Lab · 客厅布置实验">
+<meta property="og:type" content="website">
+<meta property="og:description" content="在全屋 3D 户型内布置客厅，比较 2,000 款家具、试摆品牌设计，自由搭配颜色和材质。">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg viewBox='0 0 42 42' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath fill='%23ed4b28' d='M2 10.9 11.1 5.7v20.1l17.6 10.1-8.9 5.2L2 30.8ZM15.3 3.2 20.9 0 24.3 2v15.4l9.8-5.7L40 15v10.5l-9 5.2v-7.3l-6.7 3.9-9-5.2Z'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="./assets/studio.css?v=5ac737444f">
+<link rel="modulepreload" href="./assets/studio.js?v=f3b012bb5d">
+<link rel="modulepreload" href="./assets/graphics.js?v=b3c275ac46">
+<link rel="modulepreload" href="./assets/collection.js?v=3fd6e01dc8">
+<noscript><style>body{overflow:auto}#editTools,#showroom,#veil{display:none!important}main{padding:10vw;line-height:1.75}</style></noscript>
+</head>
+<body data-view="home" data-skin="draft">
+<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="0" height="0" style="position:absolute;overflow:hidden">
+  <defs>
+    <symbol id="ic-brand10" viewBox="0 0 24 24"><path d="M4 3h16v18H4zM9 3v18M13 8h4m-4 4h3"/></symbol>
+    <symbol id="ic-spark10" viewBox="0 0 24 24"><path d="M12 2v20M2 12h20M5 5l14 14M19 5 5 19"/></symbol>
+    <symbol id="ic-stack10" viewBox="0 0 24 24"><path d="m12 3 10 5-10 5L2 8l10-5Zm-10 9 10 5 10-5M2 16l10 5 10-5"/></symbol>
+    <symbol id="ic-stool10" viewBox="0 0 24 24"><path d="M6 4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v6H6Zm-1 6h14l1 5H4Zm1 5-1 7m13-7 1 7"/></symbol>
+    <symbol id="ic-rail10" viewBox="0 0 24 24"><path d="M3 4h18v16H3Zm7 0v16m-4-3V7"/></symbol>
+    <symbol id="ic-compare9" viewBox="0 0 24 24"><path d="M3 6h6v14H3z M15 4h6v14h-6z M12 2v3m0 3v3m0 3v3m0 3v2"/></symbol>
+    <symbol id="ic-sofa" viewBox="0 0 24 24"><path d="M5 11V7a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v4M5 19v2m14-2v2M4 10a2 2 0 0 0-2 2v4a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3v-4a2 2 0 0 0-4 0v2H6v-2a2 2 0 0 0-2-2Z"/></symbol>
+    <symbol id="ic-plan" viewBox="0 0 24 24"><path d="m12 3 10 5-10 5L2 8l10-5Zm-10 9 10 5 10-5M2 16l10 5 10-5"/></symbol>
+    <symbol id="ic-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="ic-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+    <symbol id="ic-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+    <symbol id="ic-plus" viewBox="0 0 24 24"><path d="M5 12h14m-7-7v14"/></symbol>
+    <symbol id="ic-rot" viewBox="0 0 24 24"><path d="M3 5v6h6M3.3 10.5a9 9 0 1 1 1.6 7"/></symbol>
+    <symbol id="ic-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v9a1 1 0 0 0 1 1h1"/></symbol>
+    <symbol id="ic-bin" viewBox="0 0 24 24"><path d="M3 6h18m-15 0 1 14q0 1 2 1h6q2 0 2-1l1-14M9 6V3h6v3m-5 4v7m4-7v7"/></symbol>
+    <symbol id="ic-share" viewBox="0 0 24 24"><circle cx="6" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.5 10.5 7-4m-7 7 7 4"/></symbol>
+    <symbol id="ic-save" viewBox="0 0 24 24"><path d="M4 3h12l5 5v12q0 1-1 1H4q-1 0-1-1V4q0-1 1-1Zm3 0v6h9V3M7 21v-7h10v7"/></symbol>
+    <symbol id="ic-export" viewBox="0 0 24 24"><path d="M4 15v4q0 2 2 2h12q2 0 2-2v-4M12 3v12m-5-5 5 5 5-5"/></symbol>
+      <symbol id="ic-brush8" viewBox="0 0 24 24"><rect x="3" y="3" width="15" height="6.5" rx="1.6"/><path d="M18 6.2h1.8c.9 0 1.6.8 1.6 1.6v3.3c0 .8-.7 1.5-1.6 1.5h-8c-.7 0-1.2.6-1.2 1.3v2"/><rect x="8.7" y="15.8" width="3.8" height="6" rx="1.4"/></symbol>
+      <symbol id="ic-pipette8" viewBox="0 0 24 24"><path d="m14.3 5.8 3.5-3.5a2.8 2.8 0 1 1 4 4l-3.6 3.5M11 4l9 9M13 6l-9 9a4 4 0 0 0-1.1 3.2L2 22l3.8-.9a4 4 0 0 0 3.2-1.2l9-9M8 11.1l5 5"/></symbol>
+<symbol id="ic-cube" viewBox="0 0 24 24"><path d="M12 2 2.7 7.3v9.4L12 22l9.3-5.3V7.3L12 2ZM2.8 7.3l9.2 5.4 9.2-5.4M12 22v-9.3"/></symbol>
+<symbol id="ic-plan2" viewBox="0 0 24 24"><path d="M3 3.5h18v17H3zM3 13h5m3.8 0h3.1v7.5M14.8 3.5v5.2m0 3.5V13H21"/></symbol>
+<symbol id="ic-home" viewBox="0 0 24 24"><path d="M2 11 12 2l10 9M5 9v12h14V9M9.6 21v-7.5h4.8V21"/></symbol>
+<symbol id="ic-undo" viewBox="0 0 24 24"><path d="M9 5 3.5 10.5 9 16M4.4 10.5h10.1a6 6 0 0 1 6 6v2.3"/></symbol>
+<symbol id="ic-redo" viewBox="0 0 24 24"><path d="m15 5 5.5 5.5L15 16m4.6-5.5H9.5a6 6 0 0 0-6 6v2.3"/></symbol>
+<symbol id="ic-bookmark" viewBox="0 0 24 24"><path d="M5 5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16l-7-4.8L5 21V5Z"/></symbol>
+<symbol id="ic-folder" viewBox="0 0 24 24"><path d="M2.5 7V5a1.5 1.5 0 0 1 1.5-1.5h5l2.7 3H20a1.5 1.5 0 0 1 1.5 1.5v10.5A1.5 1.5 0 0 1 20 20H4a1.5 1.5 0 0 1-1.5-1.5V7ZM3 10h18"/></symbol>
+<symbol id="ic-camera" viewBox="0 0 24 24"><path d="M9 4h6l1.9 3H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h3.1ZM16 13a4 4 0 1 1-8 0 4 4 0 0 1 8 0"/></symbol>
+<symbol id="ic-sun" viewBox="0 0 24 24"><path d="M16.5 12a4.5 4.5 0 1 1-9 0 4.5 4.5 0 0 1 9 0ZM12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.5 1.5m11.2 11.2 1.5 1.5M4.9 19.1l1.5-1.5M17.6 6.4l1.5-1.5"/></symbol>
+<symbol id="ic-moon" viewBox="0 0 24 24"><path d="M21 14.5a8.8 8.8 0 0 1-11.6-11.6A9.2 9.2 0 1 0 21 14.5Z"/></symbol>
+<symbol id="ic-pointer" viewBox="0 0 24 24"><path d="m4.4 3.2 15.7 9.1-7.3 1.6-3.6 6.6Z"/></symbol>
+<symbol id="ic-hand" viewBox="0 0 24 24"><path d="M6.4 13.4V6a1.59 1.59 0 0 1 3.18 0v5-7.3a1.62 1.62 0 0 1 3.24 0V11 4.5a1.6 1.6 0 0 1 3.2 0v7-4.2a1.58 1.58 0 0 1 3.16 0v7.2c0 4.3-2.6 7-6.7 7-3 0-4.9-1.2-6.6-3.5l-3.5-5.4c-1.2-2 1.2-3.7 2.5-1.9z"/></symbol>
+<symbol id="ic-ruler" viewBox="0 0 24 24"><path d="M2 15.7 15.7 2 22 8.3 8.3 22ZM6.2 11.5l2.3 2.3m1.2-5.9 1.6 1.6m1.6-4.8 2.3 2.3"/></symbol>
+<symbol id="ic-magnet" viewBox="0 0 24 24"><path d="M4 4v10a8 8 0 0 0 16 0V4h-5v10a3 3 0 0 1-6 0V4ZM4 9h5m6 0h5"/></symbol>
+<symbol id="ic-palette" viewBox="0 0 24 24"><path d="M21.4 10.7c0 3.8-2 4.3-4 4.3h-2.3c-1.7 0-2.1 1.4-1.4 2.5l.8 1.3c.7 1.3-.2 2.5-1.8 2.5a9.4 9.4 0 1 1 0-18.8c5.2 0 8.7 3.4 8.7 8.2ZM6.6 11a.6.6 0 1 1 0 1.2.6.6 0 0 1 0-1.2ZM9.6 7a.6.6 0 1 1 0 1.2.6.6 0 0 1 0-1.2Zm4.3-.4a.6.6 0 1 1 0 1.2.6.6 0 0 1 0-1.2Zm3.4 3.1a.6.6 0 1 1 0 1.2.6.6 0 0 1 0-1.2Z"/></symbol>
+<symbol id="ic-fit" viewBox="0 0 24 24"><path d="M8 3H4a1 1 0 0 0-1 1v4m0 8v4a1 1 0 0 0 1 1h4m8 0h4a1 1 0 0 0 1-1v-4M16 3h4a1 1 0 0 1 1 1v4M8.4 8.4h7.2v7.2H8.4z"/></symbol>
+<symbol id="ic-question" viewBox="0 0 24 24"><path d="M21.5 12a9.5 9.5 0 1 1-19 0 9.5 9.5 0 1 1 19 0ZM9.1 9a3 3 0 1 1 4.8 2.4c-1.4 1-1.9 1.1-1.9 2.8m0 3h.01"/></symbol>
+<symbol id="ic-search" viewBox="0 0 24 24"><path d="M18.1 10.45a7.55 7.55 0 1 1-15.1 0 7.55 7.55 0 0 1 15.1 0ZM16 16l5.3 5.3"/></symbol>
+<symbol id="ic-heart" viewBox="0 0 24 24"><path d="M20.84 5.75a5.48 5.48 0 0 0-7.76.01L12 6.83l-1.08-1.07a5.49 5.49 0 1 0-7.76 7.77L12 21l8.84-7.47a5.5 5.5 0 0 0 0-7.78Z"/></symbol>
+<symbol id="ic-filter" viewBox="0 0 24 24"><path d="M3 7h3.6m5.2 0H21M3 17h9.6m5.2 0H21M11.8 7a2.6 2.6 0 1 1-5.2 0 2.6 2.6 0 0 1 5.2 0ZM17.8 17a2.6 2.6 0 1 1-5.2 0 2.6 2.6 0 0 1 5.2 0Z"/></symbol>
+<symbol id="ic-panel" viewBox="0 0 24 24"><path d="M4 3.8h16a1 1 0 0 1 1 1v14.4a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4.8a1 1 0 0 1 1-1ZM14.8 4v16"/></symbol>
+<symbol id="ic-check" viewBox="0 0 24 24"><path d="m4 13 5 5L20 6"/></symbol>
+<symbol id="ic-lock" viewBox="0 0 24 24"><path d="M6.5 10h11a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2h-11a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2ZM8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></symbol>
+<symbol id="ic-info" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM12 11v5m0-8h.01"/></symbol>
+<symbol id="ic-mouse" viewBox="0 0 24 24"><path d="M5 9a7 7 0 1 1 14 0v6a7 7 0 1 1-14 0ZM12 6v4"/></symbol>
+<symbol id="ic-circle" viewBox="0 0 24 24"><path d="M20.5 10.2c-2-2.8-5.5-4.1-9.1-3.9C6.7 6.5 3 9 3 12.2s3.8 5.6 8.9 5.6c3.7 0 6.8-1.2 8.5-3.1M20.9 5.8v4.9H16"/></symbol>
+<symbol id="ic-eye" viewBox="0 0 24 24"><path d="M2 12s3.7-7 10-7 10 7 10 7-3.7 7-10 7S2 12 2 12ZM15.1 12a3.1 3.1 0 1 1-6.2 0 3.1 3.1 0 0 1 6.2 0Z"/></symbol>
+<symbol id="ic-grid" viewBox="0 0 24 24"><path d="M3 3h7v7H3zm11 0h7v7h-7zM3 14h7v7H3zm11 0h7v7h-7z"/></symbol>
+<symbol id="ic-more" viewBox="0 0 24 24"><path d="M4.5 12a.9.9 0 1 1 1.8 0 .9.9 0 1 1-1.8 0Zm6.6 0a.9.9 0 1 1 1.8 0 .9.9 0 1 1-1.8 0Zm6.6 0a.9.9 0 1 1 1.8 0 .9.9 0 1 1-1.8 0Z"/></symbol>
+<symbol id="ic-download" viewBox="0 0 24 24"><path d="M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4M12 3v12m-4-4 4 4 4-4"/></symbol>
+<symbol id="ic-arrow-right" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+<symbol id="ic-switch" viewBox="0 0 24 24"><path d="M4 4h16M4 12h16M4 20h16"/></symbol>
+<symbol id="ic-swap" viewBox="0 0 24 24"><path d="M3.5 7.5h16M15 3l4.5 4.5L15 12M20.5 16.5h-16M9 21l-4.5-4.5L9 12"/></symbol>
+<symbol id="ic-focus" viewBox="0 0 24 24"><path d="M3 9V5a2 2 0 0 1 2-2h4m6 0h4a2 2 0 0 1 2 2v4m0 6v4a2 2 0 0 1-2 2h-4m-6 0H5a2 2 0 0 1-2-2v-4M12 8a4 4 0 1 0 .001 8A4 4 0 0 0 12 8"/></symbol>
+<symbol id="ic-tiles" viewBox="0 0 24 24"><path d="M3 3h4v4h-4zM10 3h4v4h-4zM17 3h4v4h-4zM3 10h4v4h-4zM10 10h4v4h-4zM17 10h4v4h-4zM3 17h4v4h-4zM10 17h4v4h-4zM17 17h4v4h-4z"/></symbol>
+<symbol id="ic-sunset" viewBox="0 0 24 24"><path d="M2 17.6h20M5 21h14M7 15a5 5 0 1 1 10 0M3.8 9.4 2.2 8.3m4.4-2L5.4 4.5M20.2 9.4l1.6-1.1m-4.4-2 1.2-1.8M12 2v5.1M9.8 5l2.2 2.3L14.2 5"/></symbol>
+<symbol id="ic-motion" viewBox="0 0 24 24"><path d="M4 4.5h16a1.7 1.7 0 0 1 1.7 1.7v11.6a1.7 1.7 0 0 1-1.7 1.7H4a1.7 1.7 0 0 1-1.7-1.7V6.2A1.7 1.7 0 0 1 4 4.5ZM9.7 8.2l6.1 3.8-6.1 3.8Z"/></symbol>
+<symbol id="ic-start" viewBox="0 0 24 24"><path d="M7 4.2 20 12 7 19.8Z"/></symbol>
+<symbol id="ic-pause" viewBox="0 0 24 24"><path d="M8.5 5v14M15.5 5v14"/></symbol>
+<symbol id="ic-return" viewBox="0 0 24 24"><path d="M9 5 2.5 12 9 19M3 12h13a5.5 5.5 0 0 1 5.5 5.5V19"/></symbol>
+<symbol id="ic-replay" viewBox="0 0 24 24"><path d="M3 9a9 9 0 1 1 .5 7M3 3v6h6"/></symbol>
+<symbol id="ic-done" viewBox="0 0 24 24"><path d="m4.5 12 5 5L20 6.5"/></symbol>
+<symbol id="ic-unlock" viewBox="0 0 24 24"><path d="M6 10h12a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2Zm2 0V7a4 4 0 1 1 8 0m-4 8v2"/></symbol>
+<symbol id="ic-rotq" viewBox="0 0 24 24"><path d="M5 19v-5A9 9 0 0 1 14 5h5m-4-3 4 3-4 4m-3 4h7v7h-7z"/></symbol>
+<symbol id="ic-movehome" viewBox="0 0 24 24"><path d="M4 4h16v16H4zM10 4v5h10M4 13h6v7"/></symbol>
+<symbol id="ic-zoomfit" viewBox="0 0 24 24"><path d="M3 9V4h5m8 0h5v5m0 6v5h-5m-8 0H3v-5m5-7h8v8H8Z"/></symbol>
+<symbol id="ic-spark" viewBox="0 0 24 24"><path d="M10 3.1c.7 6.4 2.5 8.2 8.6 8.9-6.1.7-7.9 2.6-8.6 8.9C9.3 14.6 7.5 12.7 1.4 12 7.5 11.3 9.3 9.5 10 3.1Z M18.6 1.8v5.8M15.7 4.7h5.8M19.5 16.6v4.4m-2.2-2.2h4.4"/></symbol>
+<symbol id="ic-sliders" viewBox="0 0 24 24"><path d="M3 6h6m4 0h8M3 12h10m4 0h4M3 18h3m4 0h11M9 4v4h4V4zM13 10v4h4v-4zM6 16v4h4v-4z"/></symbol>
+<symbol id="ic-multi" viewBox="0 0 24 24"><path d="M3 3h12v12H3z M10 18v3h11V10h-3 M6 9l2 2 4-4"/></symbol>
+<symbol id="ic-command" viewBox="0 0 24 24"><path d="M4 4h16v13H9l-5 4z M8 9h8M8 12.5h5"/></symbol>
+<symbol id="ic-conversation" viewBox="0 0 24 24"><path d="M6 4h12a2 2 0 0 1 2 2v5M4 11V6a2 2 0 0 1 2-2M3 18v-6a2.2 2.2 0 0 1 4.4 0v2.5h9.2V12a2.2 2.2 0 1 1 4.4 0v6H3ZM5 18v2m14-2v2"/></symbol>
+<symbol id="ic-expand" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6M4 4l5 5m6 6 5 5m0-16-5 5M9 15l-5 5"/></symbol>
+<symbol id="ic-bookOpen" viewBox="0 0 24 24"><path d="M12 6C9 3.8 6.2 3.6 2.5 4v14c3.7-.4 6.5-.2 9.5 2 3-2.2 5.8-2.4 9.5-2V4C18 3.6 15 3.8 12 6Zm0 0v14"/></symbol>
+<symbol id="ic-screenWide" viewBox="0 0 24 24"><path d="M2 4h20v13H2zM7.5 20h9M12 17v3M10 8v5l4.5-2.5Z"/></symbol>
+<symbol id="ic-stepLeft" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></symbol>
+<symbol id="ic-stepRight" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+<symbol id="ic-stepUp" viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7"/></symbol>
+<symbol id="ic-stepDown" viewBox="0 0 24 24"><path d="M12 4v16m-7-7 7 7 7-7"/></symbol>
+<symbol id="ic-areaRing" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0ZM3 12h18M6 9l-3 3 3 3m12-6 3 3-3 3"/></symbol>
+<symbol id="ic-passage" viewBox="0 0 24 24"><path d="M4 3v18M20 3v18M12 21V3M8 7l4-4 4 4m-8 10 4 4 4-4"/></symbol>
+<symbol id="ic-boundary" viewBox="0 0 24 24"><path d="M2 6v12m20-12v12M2 12h20M6 8l-4 4 4 4m12-8 4 4-4 4"/></symbol>
+<symbol id="ic-swatchBook" viewBox="0 0 24 24"><path d="M3 3h6v15a3 3 0 0 1-6 0ZM3 8h6M3 13h6M9 9.8l5.3-5.1 4.1 4.1L8 19.9M12.2 15.8H21V21H6M6 17.8h.01"/></symbol></defs>
+</svg>
+
+<div id="editTools">
+<header class="headbar">
+ <div class="wordmark" aria-label="Living Lab 客厅布置实验">
+  <div class="logo10" aria-hidden="true"><svg class="mark" viewBox="0 0 42 42" fill="currentColor">
+    <path d="M2 10.9 11.1 5.7v20.1l17.6 10.1-8.9 5.2L2 30.8Z"/>
+    <path d="M15.3 3.2 20.9 0 24.3 2v15.4l9.8-5.7L40 15v10.5l-9 5.2v-7.3l-6.7 3.9-9-5.2Z"/>
+   </svg></div>
+  <span>Living <em>Lab</em></span><button id="smartOpen" type="button" aria-controls="labDesk" aria-expanded="false" aria-label="智能布置" title="按用途推荐布局或用一句话调整"><svg aria-hidden="true" class="glyph"><use href="#ic-spark"/></svg><span>智能布置</span></button>
+ </div>
+ <nav class="viewport" aria-label="视角">
+  <button data-viewport="home" class="chosen" aria-pressed="true"><svg aria-hidden="true" class="glyph"><use href="#ic-home"/></svg><span>全屋</span></button>
+  <button data-viewport="studio" aria-pressed="false"><svg aria-hidden="true" class="glyph"><use href="#ic-cube"/></svg><span>客厅 3D</span></button>
+  <button data-viewport="plan" aria-pressed="false"><svg aria-hidden="true" class="glyph"><use href="#ic-plan2"/></svg><span>客厅平面</span></button>
+ </nav>
+ <div id="labHeadTools" hidden>
+   <button id="labBack" title="撤销精调" aria-label="撤销精调"><svg aria-hidden="true" class="glyph"><use href="#ic-undo"/></svg>撤销</button><button id="labForward" title="重做精调" aria-label="重做精调"><svg aria-hidden="true" class="glyph"><use href="#ic-redo"/></svg>重做</button>
+   <button id="labQuit" title="取消试摆，回到编辑器"><svg aria-hidden="true" class="glyph"><use href="#ic-close"/></svg>退出<span>预览</span></button>
+ </div>
+ <div id="matHead7" hidden>
+  <button id="matUndo7" aria-label="撤销材质或颜色调整" title="撤销材质或颜色调整"><svg aria-hidden="true" class="glyph"><use href="#ic-undo"/></svg>撤销</button>
+  <button id="matRedo7" aria-label="重做材质或颜色调整" title="重做材质或颜色调整"><svg aria-hidden="true" class="glyph"><use href="#ic-redo"/></svg>重做</button>
+  <button id="matSheet7" title="导出含客厅效果图、材质样片和家具自调色号的 PNG"><svg aria-hidden="true" class="glyph"><use href="#ic-download"/></svg><span>导出样板</span></button>
+ </div>
+ <div class="headActions">
+  <button id="undo" class="iconOnly" aria-label="撤销" title="撤销 ⌘ Z" disabled><svg aria-hidden="true" class="glyph"><use href="#ic-undo"/></svg><span class="cmd">撤销</span></button>
+  <button id="redo" class="iconOnly" aria-label="重做" title="重做 ⇧ ⌘ Z" disabled><svg aria-hidden="true" class="glyph"><use href="#ic-redo"/></svg><span class="cmd">重做</span></button>
+  <span class="split"></span>
+  <button id="fLayout" aria-label="我的方案，保存和管理布局" title="保存和管理方案" aria-expanded="false" aria-controls="furnLib"><svg aria-hidden="true" class="glyph"><use href="#ic-folder"/></svg><span class="cmd"><em>我的</em>方案</span></button>
+  <button aria-haspopup="dialog" id="quickShare" data-f="llink" aria-label="分享布局"><svg aria-hidden="true" class="glyph"><use href="#ic-share"/></svg><span class="cmd">分享</span></button>
+ </div>
+</header>
+<main id="workspace">
+ <aside id="studioNav10" aria-label="设计工具">
+  <div id="browseSection10"></div>
+  <div id="workSection10"></div>
+  <div id="utility10"></div>
+ </aside>
+ <div id="railResize10" role="separator" tabindex="0" aria-orientation="vertical" aria-label="调整家具库宽度" aria-valuenow="342" aria-valuemin="288" aria-valuemax="750" aria-controls="furnPanel" title="拖动调整宽度，双击还原。也可用左右方向键或回车键。"><i></i><output aria-hidden="true"></output></div>
+
+ <section id="stage" aria-label="空间编辑器">
+  <svg id="livingZone" aria-hidden="true"><path id="zoneShade" fill-rule="evenodd"/><polygon/><polygon/></svg>
+  <svg id="measure" role="img" aria-label="客厅长 5.81 米，宽 5.29 米"></svg>
+  <div id="labels"></div><span id="balconyNote" hidden>阳台</span><div id="pinLayer" aria-hidden="true"></div>
+  <aside id="quick9" aria-label="直接拖入客厅的推荐家具" hidden>
+   <div class="quickTop9"><b>空位推荐</b><span>长按拖入客厅</span><button type="button" id="different9" title="换一组能摆放的家具"><svg aria-hidden="true" class="glyph"><use href="#ic-circle"/></svg>换一组</button></div>
+   <div id="ideas9"></div>
+  </aside>
+  <div id="placement" aria-hidden="true"><i></i><i></i></div>
+  <div id="sceneHead">
+   <div class="projectInfo">
+    <div class="roomTitle" aria-hidden="true"><i></i>Living Room</div>
+    <button id="selectTemplate" title="更换布局或从空白客厅开始" aria-haspopup="dialog"><strong id="projectName">午后客厅</strong><span class="layoutChip"><span>换布局</span><svg aria-hidden="true" class="glyph"><use href="#ic-down"/></svg></span></button>
+    <div class="statsLine"><div class="roomInfo"><span><em class="forHouse">客厅 </em>30.7 m²</span><i></i><span id="objectCount">11 件家具</span></div><button id="pinSummary" aria-label="管理已锁定家具" aria-controls="pinBox" aria-expanded="false" hidden><svg aria-hidden="true" class="glyph"><use href="#ic-lock"/></svg><span id="pinNumber"></span><em>已锁</em></button></div>
+   </div>
+  </div>
+  <div class="viewActions">
+   <div class="lightControl floatGroup" role="group" aria-label="时段照明">
+    <button class="on" data-look="0" aria-label="日间" title="日间光线"><svg aria-hidden="true" class="glyph"><use href="#ic-sun"/></svg><span class="cmd">日间</span></button>
+    <button data-look=".48" aria-label="黄昏" title="黄昏光线"><svg aria-hidden="true" class="glyph"><use href="#ic-sunset"/></svg><span class="cmd">黄昏</span></button>
+    <button data-look="1" aria-label="夜间" title="夜间光线"><svg aria-hidden="true" class="glyph"><use href="#ic-moon"/></svg><span class="cmd">夜间</span></button>
+   </div>
+   <button aria-haspopup="dialog" id="present" class="floatBtn" title="沉浸展示 · P" aria-label="沉浸展示"><svg aria-hidden="true" class="glyph"><use href="#ic-motion"/></svg><span class="cmd">展示</span></button>
+   <button id="takePhoto" class="floatBtn" title="导出当前视图 PNG" aria-label="存图，导出当前视图 PNG"><svg aria-hidden="true" class="glyph"><use href="#ic-camera"/></svg><span class="cmd">存图</span></button>
+   <button id="fFurn" class="floatBtn" title="显示家具库" aria-label="显示家具库"><svg aria-hidden="true" class="glyph"><use href="#ic-panel"/></svg><span class="cmd">家具库</span></button>
+  </div>
+  <div class="toolrail floatGroup" role="group" aria-label="布置工具">
+   <button id="pick" data-tool="pick" class="chosen" aria-label="选择家具" aria-pressed="true" data-tip="选择家具 · V"><svg aria-hidden="true" class="glyph"><use href="#ic-pointer"/></svg><span class="cmd">选择</span></button>
+   <button id="hand" data-tool="pan" aria-label="平移画面" aria-pressed="false" data-tip="平移画面 · H"><svg aria-hidden="true" class="glyph"><use href="#ic-hand"/></svg><span class="cmd">平移</span></button>
+   <span class="cross"></span>
+   <button id="ruler" aria-label="尺寸标注" aria-pressed="true" data-tip="尺寸标注 · M"><svg aria-hidden="true" class="glyph"><use href="#ic-ruler"/></svg><span class="cmd">尺寸</span></button>
+   <button id="fSnap" data-f="snap" aria-label="网格吸附" aria-pressed="true" data-tip="吸附 5 厘米 · G"><svg aria-hidden="true" class="glyph"><use href="#ic-magnet"/></svg><span class="cmd">吸附</span></button>
+   <button id="materialOpen" aria-label="客厅材质与调色" aria-controls="materialDesk" aria-expanded="false" data-tip="材质 U · 调色 Shift U"><svg aria-hidden="true" class="glyph"><use href="#ic-swatchBook"/></svg><span class="cmd">材质</span></button>
+   <button id="surfaces" aria-label="空间设置与配色" aria-controls="roomStyle" aria-expanded="false" data-tip="配色与空间设置"><svg aria-hidden="true" class="glyph"><use href="#ic-sliders"/></svg><span class="cmd">设置</span></button>
+  </div>
+  <div id="houseTools" class="homeControls floatGroup">
+   <button id="houseTop" aria-pressed="false"><svg aria-hidden="true" class="glyph"><use href="#ic-plan2"/></svg><span>全屋俯视</span><small>俯视</small></button>
+   <button id="focusLiving" aria-pressed="false"><svg aria-hidden="true" class="glyph"><use href="#ic-focus"/></svg><span>聚焦客厅</span><small>聚焦</small></button>
+  </div>
+  <div id="roomStyle" class="uiBox" hidden>
+   <div class="headLine"><b>空间设置</b><button class="iconOnly" data-dismiss aria-label="关闭空间设置"><svg aria-hidden="true" class="glyph"><use href="#ic-close"/></svg><span class="closeWord">关闭</span></button></div>
+   <div class="minor paletteLabel">界面配色</div>
+   <div id="interfaceTones" role="group" aria-label="界面配色">
+     <button data-skin="draft" aria-pressed="true"><i></i>图纸</button>
+     <button data-skin="jade" aria-pressed="false"><i></i>青瓷</button>
+     <button data-skin="ink" aria-pressed="false"><i></i>墨金</button>
+     <button data-skin="fir" aria-pressed="false"><i></i>松石</button>
+     <button data-skin="clay" aria-pressed="false"><i></i>赤陶</button>
+   </div>
+   <div class="minor" id="angleLabel10">客厅视角</div>
+   <div id="roomAngles10" role="group" aria-labelledby="angleLabel10" class="choiceRow">
+    <button type="button" data-face10="west" title="看平面图左侧墙面">挂画墙</button>
+    <button type="button" data-face10="front" title="从餐厅正对客厅看">正面</button>
+    <button type="button" data-face10="east" title="看平面图右侧墙面">对面墙</button>
+   </div>
+   <button class="toggleLine forHouse" id="wallCut" aria-pressed="true" title="只降低其他房间的墙，客厅两侧实墙始终保留全高">其他房间低墙剖视<i></i></button>
+   <div class="forHouse">
+    <button class="toggleLine" id="lbl" aria-pressed="false">其他房间标注<i></i></button>
+    <button class="toggleLine" id="cDoor" aria-pressed="false">打开房门<i></i></button>
+   </div>
+   <button id="finishLink" aria-label="编辑客厅材质"><i id="finishChip"></i><span>客厅材质<small id="finishBrief"></small></span><b>编辑<svg aria-hidden="true" class="glyph"><use href="#ic-arrow-right"/></svg></b></button>
+   <button class="toggleLine" id="curtain" aria-pressed="true">拉开阳台窗帘<i></i></button>
+   <button class="toggleLine" id="decor" aria-pressed="true">装饰陈设<i></i></button>
+   <button class="toggleLine" id="gridToggle" aria-pressed="false">客厅网格<i></i></button>
+   <div class="minor">夜间照明</div><div id="lightScenes" class="choiceRow"></div>
+  </div>
+    <div class="atlas10">
+   <button id="compass10" type="button" title="将图纸上方转向屏幕上方" aria-label="转回图纸正向">
+    <svg viewBox="0 0 52 52" aria-hidden="true" fill="none">
+     <circle cx="26" cy="26" r="23.5" stroke="currentColor" stroke-width="1.15" opacity=".46"/>
+     <path d="M26 2v5m0 38v5M2 26h5m38 0h5" stroke="currentColor" stroke-width="1.5"/>
+     <g id="needle"><path fill="var(--signal10)" d="M26 7 31.5 26H20.5Z"/><path fill="currentColor" d="M26 45 20.5 26h11Z"/></g>
+     <circle cx="26" cy="26" r="2.2" fill="var(--surface)"/>
+    </svg>
+   </button>
+   <div id="scale10" title="屏幕横向比例尺，实际尺寸请以标注为准">
+     <span id="unit10">1 m</span>
+     <div id="scaleRule10"><i></i><i></i><i></i><i></i></div>
+   </div>
+  </div>
+
+  <div class="footTools">
+   <button class="guide" title="操作指南" aria-label="操作指南" aria-haspopup="dialog" id="help"><svg aria-hidden="true" class="glyph"><use href="#ic-question"/></svg><span class="cmd"><em>操作</em>指南</span></button>
+   <div id="gestureHints"><svg aria-hidden="true" class="glyph"><use href="#ic-mouse"/></svg><span>拖动家具</span><i></i><span>拖动空白处旋转</span><i></i><span>滚轮缩放</span></div>
+   <div class="zoom floatGroup">
+    <button id="zoomOut" title="缩小视图" aria-label="缩小视图"><svg aria-hidden="true" class="glyph"><use href="#ic-minus"/></svg><span class="cmd">缩小</span></button>
+    <button id="zoomRead" title="还原缩放" aria-label="当前缩放 100%，点击还原比例">100%</button>
+    <button id="zoomIn" title="放大视图" aria-label="放大视图"><svg aria-hidden="true" class="glyph"><use href="#ic-plus"/></svg><span class="cmd">放大</span></button>
+    <span class="split"></span><button id="fit" title="恢复初始视角和缩放" aria-label="复位视角"><svg aria-hidden="true" class="glyph"><use href="#ic-fit"/></svg><span class="cmd">复位</span></button>
+   </div>
+  </div>
+  <div class="pickCaption" id="pickCaption" hidden></div>
+  <button type="button" id="uncover10" hidden title="这件家具被墙挡住了，换一个角度查看"><svg aria-hidden="true" class="glyph"><use href="#ic-eye"/></svg><span>转向家具</span></button>
+  <svg id="selectionLine" aria-hidden="true"></svg>
+  <div id="ftoast" role="status" aria-live="polite"></div>
+  <div id="notice" hidden><b>画面已暂停</b><p>尝试重新载入，或使用兼容模式打开。</p><div class="pair"><button type="button" onclick="location.reload()">重新载入</button><button class="mainAct" type="button" onclick="let u=new URL(location.href);u.searchParams.set('lite',1);location.href=u.href">兼容模式</button></div></div>
+  <svg id="labMarks" aria-hidden="true"></svg>
+  <div id="labCanvasBar" hidden>
+   <div id="labCanvasLeft"><button id="labGuides" aria-pressed="true"><svg aria-hidden="true" class="glyph"><use href="#ic-ruler"/></svg>标线</button><button id="labFrame" title="还原视角"><svg aria-hidden="true" class="glyph"><use href="#ic-fit"/></svg>复位</button></div>
+   <div id="labCompare" role="group" aria-label="调整前后对比"><button id="labBefore" aria-pressed="false">原布置</button><button id="labAfter" aria-pressed="true">调整后</button></div>
+  </div>
+  <button id="labSpinner" hidden title="拖动调整朝向，按 Shift 以 15 度为单位" aria-label="拖动旋转选中家具"><svg aria-hidden="true" class="glyph"><use href="#ic-rot"/></svg></button>
+  <section class="uiBox off" id="furnInsp" aria-label="选中家具" hidden>
+    <button id="fInfo" class="selectedName" aria-expanded="false" aria-controls="fDetail" title="尺寸与位置"><b id="fName"></b><span class="cmd">参数</span><svg class="caret" aria-hidden="true"><use href="#ic-down"/></svg></button>
+    <span class="tinyDivide"></span>
+    <div class="tinyGroup" role="group" aria-label="旋转">
+      <button data-f="rot-" title="逆时针 15° (Shift + R)" aria-label="左转 15 度"><svg aria-hidden="true"><use href="#ic-rot"/></svg><span class="cmd">左转</span></button>
+      <label class="tinyNumber" title="输入角度后按回车"><input id="fA" type="number" aria-label="旋转角度" step="1"><span>°</span></label>
+      <button data-f="rot+" title="顺时针 15° (R)" aria-label="右转 15 度"><svg class="cw" aria-hidden="true"><use href="#ic-rot"/></svg><span class="cmd">右转</span></button>
+      <button data-f="rot90" title="顺时针旋转 90°" aria-label="顺时针旋转90度"><svg aria-hidden="true" class="glyph"><use href="#ic-rotq"/></svg><span class="cmd">90°</span></button>
+    </div>
+    <span class="tinyDivide"></span>
+    <div class="tinyGroup scaleControl" role="group" aria-label="家具等比缩放">
+      <button id="sizeDown" data-f="smaller" title="缩小 10 个百分点 (−)" aria-label="缩小家具"><svg aria-hidden="true"><use href="#ic-minus"/></svg><span class="cmd">缩小</span></button>
+      <label class="tinyNumber" title="直接输入缩放比例，回车确认"><input id="fScale" type="number" min="50" max="180" step="1" value="100" aria-label="家具比例百分数"><span>%</span></label>
+      <button id="sizeUp" data-f="bigger" title="放大 10 个百分点 (+)" aria-label="放大家具"><svg aria-hidden="true"><use href="#ic-plus"/></svg><span class="cmd">放大</span></button>
+      <output id="fDimensions"></output>
+    </div>
+    <span class="tinyDivide beforeActions"></span>
+    <div class="tinyGroup actions">
+      <button type="button" id="fineOpen" aria-label="精调位置、角度、对齐和多选" title="按厘米精调、旋转或多选"><svg aria-hidden="true" class="glyph"><use href="#ic-sliders"/></svg><span>精调</span></button>
+      <button type="button" id="swapItem" title="在原位更换同类家具" aria-label="在原位更换同类家具"><svg aria-hidden="true" class="glyph"><use href="#ic-swap"/></svg><span>换款</span></button>
+      <button type="button" data-f="pin" id="lockItem" title="锁定家具，防止误触" aria-label="锁定家具"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></svg><b>锁定</b></button>
+
+      <button data-f="dup" title="复制家具" aria-label="复制家具"><svg aria-hidden="true"><use href="#ic-copy"/></svg><span>复制</span></button>
+      <button data-f="del" title="删除家具 (Delete)" aria-label="删除家具"><svg aria-hidden="true"><use href="#ic-bin"/></svg><span>删除</span></button>
+      <button id="fDeselect" title="完成编辑，取消选中 (Esc)" aria-label="完成编辑，取消选中"><svg aria-hidden="true" class="glyph"><use href="#ic-done"/></svg><span class="cmd">完成</span></button>
+    </div>
+    
+ <span class="tinyDivide"></span><div id="inColors" role="group" aria-label="家具配色" class="swatches"></div>
+ <div id="fDetail" hidden>
+ <button id="fItem" title="查看家具与品牌资料"><span id="inBrand"></span><span class="cmd">详情</span><svg aria-hidden="true" class="glyph"><use href="#ic-info"/></svg></button>
+      <div><b id="fLongName"></b><button data-f="normal" title="恢复到初始尺寸">恢复 100%</button></div>
+      <b id="fMeta"></b>
+      <div class="baseNote">估算原尺寸 <span id="fBase"></span></div>
+      <div class="position">
+        <label class="num">X<input id="fX" type="number" step="0.01" aria-label="X 坐标，米">m</label>
+        <label class="num">Z<input id="fZ" type="number" step="0.01" aria-label="Z 坐标，米">m</label>
+      </div>
+    </div>
+  </section>
+  <div id="matLive7" hidden>
+  <div class="mLiveHead">
+   <div id="matScene7"><h2 id="matFocus7"></h2><button id="brush8" aria-pressed="false" title="将当前色号刷到另一件家具或客厅表面"><i></i><b></b><svg aria-hidden="true" class="glyph"><use href="#ic-brush8"/></svg><span>刷色</span></button><p>点选地面、墙面或窗帘，拖动旋转</p></div>
+   <div class="mButtons7" id="matLight7" role="group" aria-label="仅预览光线">
+    <button data-testlight="0" title="预览日间光线"><svg aria-hidden="true" class="glyph"><use href="#ic-sun"/></svg>日间</button>
+    <button data-testlight=".48" title="预览黄昏光线"><svg aria-hidden="true" class="glyph"><use href="#ic-sunset"/></svg>黄昏</button>
+    <button data-testlight="1" title="预览夜间光线"><svg aria-hidden="true" class="glyph"><use href="#ic-moon"/></svg>夜间</button>
+   </div>
+  </div>
+  <div class="mLiveFoot">
+   <div class="mButtons7" id="matControl7">
+    <button id="matEmpty7" aria-pressed="false" title="暂时隐藏家具、地毯与挂画"><svg aria-hidden="true" class="glyph"><use href="#ic-eye"/></svg><span>看空房</span></button>
+    <button id="matMinus7" title="缩小预览" aria-label="缩小预览"><svg aria-hidden="true" class="glyph"><use href="#ic-minus"/></svg></button>
+    <button id="matResetView7" title="重置当前视角和缩放"><svg aria-hidden="true" class="glyph"><use href="#ic-fit"/></svg>复位</button>
+    <button id="matPlus7" title="放大预览" aria-label="放大预览"><svg aria-hidden="true" class="glyph"><use href="#ic-plus"/></svg></button>
+   </div>
+   <div class="mButtons7" id="matCompare7" role="group" aria-label="材质更换前后对照">
+    <button id="matBefore7" aria-pressed="false">原材质</button><button id="matAfter7" aria-pressed="true">调整后</button>
+   </div>
+  </div>
+  <div id="matFeedback7" role="status" aria-live="polite"></div>
+</div>
+
+ </section>
+ <aside id="labDesk" hidden aria-labelledby="labTitle">
+ <div class="labTitleRow">
+  <div><span id="labSeal"><svg aria-hidden="true" class="glyph"><use href="#ic-spark"/></svg></span><h2 id="labTitle">智能布置</h2></div>
+  <button type="button" id="labExpand" aria-label="展开操作面板" aria-expanded="false"><svg aria-hidden="true" class="glyph"><use href="#ic-down"/></svg><span>展开</span></button>
+  <button type="button" id="labRefine"><svg aria-hidden="true" class="glyph"><use href="#ic-sliders"/></svg>手动精调</button>
+ </div>
+ <div id="labScroll">
+  <div id="labIdeas">
+   <div id="labModes" class="labSwitch" aria-label="布置方式" role="group">
+    <button data-lab-mode="layout" aria-pressed="true">推荐布局</button>
+    <button data-lab-mode="kits" aria-pressed="false">场景套组</button>
+    <button data-lab-mode="words" aria-pressed="false"><svg aria-hidden="true" class="glyph"><use href="#ic-command"/></svg>一句话调整</button>
+   </div>
+   <section id="labLayout">
+    <div id="labGoals" role="group" aria-label="客厅用途"></div>
+    <p id="labGoalNote"></p>
+    <div class="labCaption"><b>试摆方案</b><span id="labProposalCount"></span></div>
+    <div id="labProposals" role="group" aria-label="选择试摆方案"></div>
+    <div class="labSliders">
+     <label for="labLane"><span>阳台通道至少</span><input id="labLane" type="range" min="60" max="150" step="5" value="90"><output id="labLaneValue">90 cm</output></label>
+     <label for="labGap"><span>沙发与茶几</span><input id="labGap" type="range" min="25" max="70" step="5" value="40"><output id="labGapValue">40 cm</output></label>
+    </div>
+    <details id="labKeep" class="labDetails">
+     <summary><svg aria-hidden="true" class="glyph"><use href="#ic-lock"/></svg>保留原位<span id="labKeepText"></span><svg aria-hidden="true" class="glyph"><use href="#ic-down"/></svg></summary>
+     <div class="labListActions"><span>点图中家具也可固定</span><button id="labKeepFree">清除勾选</button></div>
+     <div id="labKeepList" class="labList"></div>
+    </details>
+   </section>
+   <section id="labKits" hidden>
+     <div id="labSolo" hidden>
+       <div id="labProductPick">
+        <label class="labSelect"><select id="labSoloGroup" aria-label="试摆家具分类"></select><svg aria-hidden="true" class="glyph"><use href="#ic-down"/></svg></label>
+        <label class="labSelect"><select id="labSoloChoice" aria-label="选择试摆款式"></select><svg aria-hidden="true" class="glyph"><use href="#ic-down"/></svg></label>
+       </div>
+       <div id="labSoloNav">
+        <button id="labPrevType" title="试摆同类上一款"><svg aria-hidden="true" class="glyph"><use href="#ic-stepLeft"/></svg>上一款</button>
+        <button id="labNextType" title="试摆同类下一款">下一款<svg aria-hidden="true" class="glyph"><use href="#ic-stepRight"/></svg></button>
+       </div>
+       <div id="labSoloMeta">
+        <div><b id="labSoloMaker"></b><span id="labSoloDim"></span></div>
+        <button id="labSoloFav" aria-pressed="false"><svg aria-hidden="true" class="glyph"><use href="#ic-heart"/></svg><span>收藏</span></button>
+       </div>
+       <div id="labSoloPalette">
+        <div id="labSoloColors" role="group" aria-label="单件试摆配色"></div>
+        <span id="labSoloTone"></span><button id="labCustom8" class="openMix8" title="自选试摆颜色"><i class="wheel8"></i>调色</button>
+       </div>
+       <div id="labSoloLayer" hidden>
+        <label for="labRugTarget">地毯处理</label><label class="labSelect"><select id="labRugTarget" aria-label="另加地毯或选择要替换的地毯"></select><svg aria-hidden="true" class="glyph"><use href="#ic-down"/></svg></label>
+       </div>
+     </div>
+     <div id="labKitGrid" role="group" aria-label="搭配场景"></div>
+     <div id="labKitRule" class="labSwitch" role="group" aria-label="原家具处理方式"><button data-regroup="0" title="保留所有原家具的位置">原位加放</button><button data-regroup="2" title="最多移动三件原家具，留出指定通道">少量挪动</button><button data-regroup="1" title="允许重新布置未固定的家具">整体重排</button></div>
+     <div id="labKitSpace" hidden>
+       <p id="labKitSpaceNote"></p>
+       <div class="labSliders"><label for="labKitLane"><span>阳台通道目标</span><input id="labKitLane" type="range" min="60" max="150" step="5" value="90"><output id="labKitLaneValue">90 cm</output></label></div>
+       <div id="labKitMoves" hidden></div>
+     </div>
+     <div class="labCaption" id="labKitHeading"><b id="labKitName"></b><button type="button" id="labKitNext">换个位置</button></div>
+     <p id="labKitNote"></p>
+     <div id="labKitParts" class="labList" role="group" aria-label="勾选要放的套组家具"></div>
+     <p class="labNote" id="labKitHelp">点名称可以增减单件。进入手动精调可整组移动。实际使用时还要预留活动空间。</p>
+   </section>
+   <section id="labWords" hidden>
+    <form id="labSentence">
+     <label for="labPrompt">想加什么，或调整哪里？</label>
+     <textarea aria-label="输入中文布置指令" id="labPrompt" rows="2" maxlength="160" placeholder="茶几离沙发 40 厘米，单椅朝向茶几" spellcheck="false"></textarea>
+     <div><span>方向以客厅平面为准</span><button id="labTry"><svg aria-hidden="true" class="glyph"><use href="#ic-start"/></svg>预览调整</button></div>
+    </form>
+    <div id="labCommandStatus" role="status"></div>
+    <div class="labCaption"><b>试试这些指令</b><span>点击直接预览</span></div>
+    <div id="labExamples"></div>
+    <details class="labDetails" id="labHelp">
+     <summary><svg aria-hidden="true" class="glyph"><use href="#ic-info"/></svg>支持哪些说法？<svg aria-hidden="true" class="glyph"><use href="#ic-down"/></svg></summary>
+     <p>本机按规则理解家具名、方向和数字。可以用款式名，或说主沙发、茶几、单椅等。用逗号连接多个指令，按顺序一起预览。</p>
+     <p>可以说「在窗边放一架竖琴」「沙发旁加盏灯」「把茶几换成野口勇茶几」。用具体款式名能选得更准。说「左墙」「右墙」时以客厅平面为准，家具左右侧以它自身朝向为准。</p><p>可用动作有添加、替换、平移、贴墙、居中、旋转、缩放、朝向和调间距。也可以要求围坐、阅读、观影或留出通道。每次从原布置开始计算。</p>
+    </details>
+   </section>
+   <section id="labResults">
+    <div class="labCaption"><b>空间对比</b><span>原布置 → 试摆 · cm</span></div>
+    <div id="labData"></div>
+    <p id="labFootnote">按客厅占地估算，地毯不占通道。点指标查看标线。</p>
+   </section>
+  </div>
+  <section id="labFine" hidden>
+   <div id="labObject">
+    <button type="button" id="labPickList" aria-expanded="false" aria-controls="labChoices"><img id="labThumb" alt=""><span><b id="labName"></b><small id="labSize"></small></span><svg aria-hidden="true" class="glyph"><use href="#ic-down"/></svg></button>
+    <button id="labMulti" type="button" aria-pressed="false"><svg aria-hidden="true" class="glyph"><use href="#ic-multi"/></svg>多选</button>
+   </div>
+   <div id="labChoices" hidden>
+    <div class="labListActions"><span id="labMultiNote">点选要调整的家具</span><button id="labSelectAll">全选可移动</button><button id="labPickDone">收起</button></div>
+    <div class="labList" id="labPickObjects"></div>
+   </div>
+   <div id="labFineNav" class="labSwitch" role="group" aria-label="精调工具">
+    <button data-lab-tab="position" aria-pressed="true">移动</button>
+    <button data-lab-tab="angle" aria-pressed="false">旋转尺寸</button>
+    <button data-lab-tab="align" aria-pressed="false">对齐间距</button>
+   </div>
+   <div id="labPosition" data-lab-panel="position">
+    <div id="labUnits"><b>步长</b><div class="labSwitch" role="group" aria-label="微调步长"><button data-lab-unit="1">1 cm</button><button data-lab-unit="5">5 cm</button><button data-lab-unit="10">10 cm</button></div></div>
+    <div id="labArrows" class="labFour" role="group" aria-label="按屏幕方向移动">
+     <button data-lab-step="left" aria-label="向左移动" title="沿画面向左移动，长按连续移动"><svg aria-hidden="true" class="glyph"><use href="#ic-stepLeft"/></svg>向左</button>
+     <button data-lab-step="up" aria-label="向上移动" title="沿画面向上移动，长按连续移动"><svg aria-hidden="true" class="glyph"><use href="#ic-stepUp"/></svg>向上</button>
+     <button data-lab-step="down" aria-label="向下移动" title="沿画面向下移动，长按连续移动"><svg aria-hidden="true" class="glyph"><use href="#ic-stepDown"/></svg>向下</button>
+     <button data-lab-step="right" aria-label="向右移动" title="沿画面向右移动，长按连续移动"><svg aria-hidden="true" class="glyph"><use href="#ic-stepRight"/></svg>向右</button>
+    </div>
+    <p class="labNote">跟随画面方向，长按连续移动。也可用方向键。</p>
+    <div class="labDivider"></div>
+    <div class="labCaption"><b>距客厅边界</b><span>可直接输入 · cm</span></div>
+    <div id="labEdges"></div>
+    <div class="labThree labKeys labCenter">
+      <button data-lab-align="cx">横向居中</button><button data-lab-align="cz">纵向居中</button><button data-lab-align="both">房间中心</button>
+    </div>
+    <div class="labDivider"></div>
+    <div class="labCaption"><b>拖动方式</b><button id="labSnap" aria-pressed="true"><svg aria-hidden="true" class="glyph"><use href="#ic-magnet"/></svg>智能吸附</button></div>
+    <div class="labSwitch" id="labAxes" role="group" aria-label="拖动方向">
+     <button data-lab-axis="both">自由</button><button data-lab-axis="x">只沿横轴</button><button data-lab-axis="z">只沿纵轴</button>
+    </div>
+    <p class="labNote">横轴连接两侧墙，纵轴从餐厅通向阳台。</p>
+   </div>
+   <div id="labAnglePanel" data-lab-panel="angle" hidden>
+    <div class="labCaption"><b id="labDegreesTitle">朝向角度</b><label class="labInput"><input type="number" step="0.1" id="labDegrees" aria-label="朝向角度"><span>°</span></label></div>
+    <input type="range" min="0" max="360" step="1" id="labDial" aria-label="拖动调整角度">
+    <div class="labFour labKeys"><button data-lab-turn="-15">−15°</button><button data-lab-turn="-1">−1°</button><button data-lab-turn="1">+1°</button><button data-lab-turn="15">+15°</button></div>
+    <div class="labThree labKeys"><button data-lab-turn="-90"><svg aria-hidden="true" class="glyph"><use href="#ic-rot"/></svg>左转 90°</button><button data-lab-turn="90"><svg aria-hidden="true" class="glyph"><use href="#ic-rotq"/></svg>右转 90°</button><button data-lab-turn="180">调头</button></div>
+    <p class="labNote" id="labRotationNote"></p>
+    <div class="labDivider"></div>
+    <div id="labSizing">
+     <div class="labCaption"><b>等比缩放</b><label class="labInput"><input type="number" id="labScale" min="50" max="180" step="1" aria-label="等比缩放比例"><span>%</span></label></div>
+     <input id="labScaleBar" type="range" min="50" max="180" step="1" aria-label="拖动等比缩放">
+     <div class="labThree labKeys"><button data-lab-scale="-1">−1%</button><button data-lab-scale="0">恢复原尺寸</button><button data-lab-scale="1">+1%</button></div>
+     <div class="labCaption"><label for="labWide">目标宽度</label><label class="labInput"><input id="labWide" type="number" min="1" step="0.1" aria-label="目标宽度，厘米"><span>cm</span></label></div>
+     <p class="labNote">宽、深、高一起变化，按最接近的 1% 取值。</p>
+    </div>
+   </div>
+   <div id="labAlignPanel" data-lab-panel="align" hidden>
+    <div class="labCaption"><b id="labAlignTitle">与客厅对齐</b><span>按平面方向</span></div>
+    <div class="labThree labKeys" id="labAlignKeys"></div>
+    <div id="labDistribution" hidden>
+     <div class="labTwo labKeys"><button data-lab-distribute="x">横向等间距</button><button data-lab-distribute="z">纵向等间距</button></div>
+     <p class="labNote">选中三件以上可等距排列，保留首尾位置。</p>
+    </div>
+    <div id="labRelation">
+     <div class="labDivider"></div>
+     <div class="labCaption"><label for="labReference">参照家具</label><span id="labRefGap"></span></div>
+     <label class="labSelect"><select id="labReference"></select><svg aria-hidden="true" class="glyph"><use href="#ic-down"/></svg></label>
+     <div class="labThree labKeys"><button data-lab-rel="face">朝向它</button><button data-lab-rel="same">同向</button><button data-lab-rel="oppose">相对</button></div>
+     <div class="labTwo labKeys"><button data-lab-rel="cx">横向中心对齐</button><button data-lab-rel="cz">纵向中心对齐</button></div>
+     <div class="labCaption"><label for="labRefValue">与它间隔</label><label class="labInput"><input id="labRefValue" type="number" min="0" max="500" value="40" step="1"><span>cm</span></label></div>
+     <div class="labTwo labKeys"><button data-lab-rel="front">放到正前方</button><button data-lab-rel="behind">放到正后方</button><button data-lab-rel="left">放到左侧</button><button data-lab-rel="right">放到右侧</button></div>
+     <p class="labNote">以参照家具自身的朝向为准，移动时保持平行。</p>
+    </div>
+    <p id="labAlignNote" class="labNote"></p>
+   </div>
+   <button type="button" id="labRestore"><svg aria-hidden="true" class="glyph"><use href="#ic-return"/></svg>还原选中家具</button>
+  </section>
+ </div>
+ <div id="labFooter">
+  <div id="labStatus"><div id="labMessage" role="status" aria-live="polite"></div><button id="labQuickSpace" type="button" hidden></button></div>
+  <div class="labFooterButtons"><button id="labCancel" type="button">取消</button><button id="labApply" type="button"><svg aria-hidden="true" class="glyph"><use href="#ic-check"/></svg>应用布置</button></div>
+ </div>
+</aside>
+
+ <aside id="materialDesk" aria-labelledby="matTitle7" hidden>
+ <div class="mTop7">
+  <h2 id="matTitle7">客厅材质</h2>
+  <div id="mixNav8" aria-label="调色面板快捷定位" role="group">
+   <button data-region8="field8" aria-pressed="true" title="用二维色板选色">色板</button>
+   <button data-region8="formatRow8" aria-pressed="false" title="精确调整 HSB、RGB 或 HSL 数值">数值</button>
+   <button data-region8="palette8" aria-pressed="false" title="方案色、收藏色与最近使用">色卡</button>
+  </div>
+  <button id="matLarge7" aria-pressed="false" aria-controls="matArea7" title="收起选项，放大房间"><svg aria-hidden="true" class="glyph"><use href="#ic-expand"/></svg><span>大图</span></button>
+  <button id="matExpand7" aria-expanded="false" aria-controls="matArea7" title="展开材质面板"><svg aria-hidden="true" class="glyph"><use href="#ic-down"/></svg><span>展开</span></button>
+  <button id="matRestore7" title="恢复进入材质编辑前的全部搭配"><svg aria-hidden="true" class="glyph"><use href="#ic-return"/></svg>撤回修改</button>
+ </div>
+ <div id="matTabs7" role="group" aria-label="选择装饰部位"></div>
+ <div id="matArea7">
+  <div id="wallPick7" class="matSeg" role="group" aria-label="选择墙面" hidden>
+    <button data-wall7="both">两面墙</button><button data-wall7="west">挂画墙</button><button data-wall7="east">对面墙</button>
+  </div>
+  <div id="matConfigs7">
+   <div class="mSub7">
+    <strong id="matName7"></strong>
+    <button id="matMix8" class="openMix8" aria-label="自由调色" title="打开色板，自由调色" aria-controls="mix8"><i class="wheel8"></i>调色</button>
+    <button id="matTweak7" aria-controls="matTuning7" title="铺法、光泽与纹理参数"><svg aria-hidden="true" class="glyph"><use href="#ic-sliders"/></svg><span>参数</span></button>
+    <button id="matDefault7" title="还原这一部位的材质和参数"><svg aria-hidden="true" class="glyph"><use href="#ic-undo"/></svg>还原<span id="matThis7">地面</span></button>
+   </div>
+   <div id="matTiles7" role="group" aria-label="材质样片"></div>
+   <section id="matLaying7" class="mBlock7" hidden>
+    <h3>木板铺法</h3>
+    <div class="matSeg" role="group" aria-label="木板铺法">
+      <button data-lay7="0">直铺</button><button data-lay7="1">人字拼</button><button data-lay7="2">方格拼</button>
+    </div>
+   </section>
+   <div class="mBlock7" id="paint7">
+    <div class="mColor7">
+     <h3>颜色</h3>
+     <button id="matOriginal7" title="使用这款材质的默认颜色">原色</button>
+     <div class="mPicker7">
+       <button id="matChip8" aria-label="自选颜色" title="自由调色" aria-controls="mix8"><i></i></button>
+       <input id="matHex7" type="text" maxlength="7" inputmode="text" aria-label="十六进制色值" placeholder="#E7DDCA" spellcheck="false" autocomplete="off">
+     </div>
+    </div>
+    <div id="matSwatches7" role="group" aria-label="常用色"></div>
+   </div>
+   <section class="mBlock7" id="matTuning7" aria-label="调整材质参数">
+     <div id="matTurns7" class="mTurn7">
+       <h3>方向</h3>
+       <div class="matSeg" role="group" aria-label="纹理方向">
+         <button data-turn7="0">0°</button><button data-turn7="1">45°</button><button data-turn7="2">90°</button><button data-turn7="3">135°</button>
+       </div>
+     </div>
+     <div id="matRanges7"></div>
+     <button id="matSync7" hidden>同步到另一面墙</button>
+     <button id="matPainting7" class="matOption7" aria-pressed="true" hidden><span>显示挂画</span><i></i></button>
+   </section>
+   <p id="matNote7"></p>
+  </div>
+  <div id="matSet7" hidden>
+   <div id="matSwitch7">
+    <div class="matSeg" role="group" aria-label="切换搭配库">
+      <button id="matCurated7" aria-pressed="true">精选 10</button>
+      <button id="matMine7" aria-pressed="false">我的</button>
+    </div>
+    <button id="matAdd7" aria-expanded="false" aria-controls="matSave7" title="单独保存这套材质，不含家具"><svg aria-hidden="true" class="glyph"><use href="#ic-heart"/></svg><span>收藏当前</span></button>
+   </div>
+   <form id="matSave7" hidden>
+    <label for="matNickname7">收藏搭配到本机</label>
+    <input type="text" id="matNickname7" placeholder="给这套搭配起个名字" autocomplete="off" maxlength="32" spellcheck="false">
+    <div><button type="button" id="matDrop7">取消</button><button type="submit" id="matStore7"><svg aria-hidden="true" class="glyph"><use href="#ic-check"/></svg>保存搭配</button></div>
+   </form>
+   <p id="matDescribe7">整套试用，只更换客厅材质。家具保留原位。</p>
+   <div id="matSaved7" hidden></div>
+   <div id="matRecipes7" role="group" aria-label="材质搭配方案"></div>
+   <button id="matBase7" title="换回布局的初始材质，保留窗帘开度和挂画开关"><svg aria-hidden="true" class="glyph"><use href="#ic-return"/></svg>恢复布局初始材质</button>
+  </div>
+ </div>
+ <section id="mix8" aria-label="自由调色" hidden>
+ <div id="colorTools8">
+  <button type="button" id="mixBack8" title="返回样片，保留当前颜色"><svg aria-hidden="true" class="glyph"><use href="#ic-return"/></svg>选材</button>
+  <b id="mixTarget8"></b>
+  <button type="button" id="mixReset8" title="恢复本次调色前的颜色"><svg aria-hidden="true" class="glyph"><use href="#ic-undo"/></svg>还原色彩</button>
+ </div>
+ <div id="pieceChoice8" hidden>
+  <label><select id="thing8" aria-label="选择调色的家具"></select><svg aria-hidden="true" class="glyph"><use href="#ic-down"/></svg></label>
+  <button id="closer8" aria-pressed="false" title="聚焦该家具或返回客厅"><svg aria-hidden="true" class="glyph"><use href="#ic-focus"/></svg>聚焦</button>
+ </div>
+ <div id="wallChoice8" class="matSeg" role="group" aria-label="调色墙面" hidden>
+  <button data-side8="both">两面墙</button><button data-side8="west">挂画墙</button><button data-side8="east">对面墙</button>
+ </div>
+ <div id="pad8">
+  <div id="field8" tabindex="0" role="group" aria-label="二维选色板，方向键调饱和度和明度" aria-describedby="padHelp8"><i></i></div>
+  <span id="padHelp8">左右调饱和度，上下调明度，配合 Shift 每次调整十格。</span>
+  <input id="rainbow8" aria-label="色相条" type="range" min="0" max="360" step="1">
+  <div id="match8">
+   <div id="colorPair8">
+    <button id="old8" type="button" title="使用原色" aria-label="原色"></button>
+    <i id="latest8" role="img" aria-label="当前颜色"></i>
+   </div>
+   <div class="hexFrame8">
+    <input id="mixHex8" type="text" placeholder="#A78056" maxlength="9" aria-label="输入 HEX 色号" autocomplete="off" spellcheck="false" autocapitalize="characters">
+    <button id="mixCopy8" title="复制色号" aria-label="复制色号"><svg aria-hidden="true" class="glyph"><use href="#ic-copy"/></svg></button>
+   </div>
+   <button id="pick8" type="button" aria-pressed="false" title="从当前效果图取色"><svg aria-hidden="true" class="glyph"><use href="#ic-pipette8"/></svg><span>吸色</span></button>
+   <button id="star8" type="button" aria-pressed="false" aria-label="收藏颜色" title="收藏颜色"><svg aria-hidden="true" class="glyph"><use href="#ic-heart"/></svg><span>收藏</span></button>
+  </div>
+  <div id="formatRow8">
+    <div id="format8" class="matSeg" role="group" aria-label="选择调色方式">
+     <button data-fmt8="hsb" title="色相、饱和度、明度" aria-pressed="true">HSB</button>
+     <button data-fmt8="rgb" title="红、绿、蓝" aria-pressed="false">RGB</button>
+     <button data-fmt8="hsl" title="色相、饱和度、亮度" aria-pressed="false">HSL</button>
+    </div>
+    <button id="shades8" type="button" aria-expanded="false"><svg aria-hidden="true" class="glyph"><use href="#ic-sliders"/></svg>深浅</button>
+  </div>
+  <div id="channel8"></div>
+  <div id="lightness8" hidden></div>
+  <div id="palette8">
+    <div class="paletteRow8"><b id="originalTitle8">常用色</b><span>点选即可试色</span></div>
+    <div id="defaults8" class="chips8"></div>
+    <div class="paletteRow8"><b>本方案用色</b><span>材质与家具</span></div>
+    <div id="scene8" class="chips8"></div>
+    <div class="paletteRow8"><b>收藏色</b><span id="starHint8">保存在本机</span></div>
+    <div id="favorites8" class="chips8"></div>
+    <div id="lastSet8"><div class="paletteRow8"><b>最近用过</b></div><div id="recent8" class="chips8"></div></div>
+  </div>
+  <div class="mixNote8">输入色号或拖动色板调色。画面效果还会受到灯光、纹理和光泽影响。</div>
+ </div>
+ <div id="mixNotice8" role="status" aria-live="polite"></div>
+ <div id="catalogFoot8" hidden><button id="quitColor8">取消</button><button id="keepColor8"><svg aria-hidden="true" class="glyph"><use href="#ic-check"/></svg><span>使用此色</span></button></div>
+</section>
+
+ <div class="mActions7">
+  <button id="matCancel7">取消</button>
+  <button id="matCommit7"><svg aria-hidden="true" class="glyph"><use href="#ic-check"/></svg><span>应用材质</span></button>
+ </div>
+</aside>
+
+ <aside id="furnPanel" aria-label="家具库">
+  <div class="mobilePull" id="mobilePull" aria-hidden="true"><i></i></div>
+  <div class="shelfHead">
+   <div class="shelfTitle10"><h2 id="section10">家具库</h2><span id="amount10">2,000</span></div>
+   <nav class="shelfTabs" aria-label="家具清单">
+    <button class="active" data-tab="library" aria-pressed="true"><svg aria-hidden="true" class="glyph"><use href="#ic-sofa"/></svg><span>家具库</span></button>
+    <button data-tab="fresh" aria-pressed="false" title="本次新增的家具"><svg aria-hidden="true" class="glyph"><use href="#ic-spark10"/></svg><span>上新</span> <small id="freshNum"></small></button>
+    <button data-tab="placed" aria-pressed="false"><svg aria-hidden="true" class="glyph"><use href="#ic-stack10"/></svg><span>已摆放</span> <small id="placedNum"></small></button>
+    <button data-tab="favorite" aria-pressed="false"><svg aria-hidden="true" class="glyph"><use href="#ic-heart"/></svg><span>收藏</span></button>
+   </nav>
+   <div class="shelfControls">
+    <button class="iconOnly" id="gridView" aria-controls="furnPalette" aria-pressed="false" title="快速浏览" aria-label="速览，显示更多家具"><svg aria-hidden="true" class="glyph"><use href="#ic-tiles"/></svg><span class="cmd">速览</span></button>
+    <button class="iconOnly" id="fMin" aria-controls="furnPalette" aria-expanded="true" aria-label="收起家具库" title="收起家具库"><svg aria-hidden="true" class="glyph"><use href="#ic-panel"/></svg><span class="cmd">收起</span></button></div>
+  </div>
+  <div class="find" id="find">
+    <label class="searchFurniture"><svg aria-hidden="true" class="glyph"><use href="#ic-search"/></svg><input type="search" placeholder="搜索家具或品牌" id="fSearch" aria-label="搜索家具、品牌、设计师" autocomplete="off" maxlength="65"></label>
+    <button id="choose9" type="button" aria-label="挑选家具对比" aria-pressed="false" aria-controls="tray9" title="选择 2 至 4 款家具对比"><svg aria-hidden="true" class="glyph"><use href="#ic-compare9"/></svg><span>对比</span><i hidden></i></button>
+    <button aria-controls="filterBox" id="filter" aria-label="筛选空位、场景、风格、品牌和尺寸" title="筛选空位、场景、风格、品牌和尺寸" aria-expanded="false"><svg aria-hidden="true" class="glyph"><use href="#ic-filter"/></svg><span class="cmd">筛选</span></button>
+  </div>
+  <div id="categoriesBox">
+    <div id="fCategories" role="group" aria-label="家具分类"></div>
+    <button aria-controls="allCats" id="moreCats" title="按图片浏览 32 个家具分类" aria-expanded="false" aria-label="浏览全部 32 个家具分类"><span class="cmd">32 类</span><svg aria-hidden="true" class="glyph"><use href="#ic-down"/></svg></button>
+    <div id="allCats" class="uiBox" role="region" aria-label="家具分类图册" hidden></div>
+  </div>
+  <div id="filterBox" class="uiBox" hidden>
+    <div class="headLine"><b>筛选<span>家具</span></b><label class="roomCheck6" title="按当前客厅的剩余空间估算。不移动已有家具，按原始尺寸横放或竖放。"><input type="checkbox" id="fitOnly6"><span>只看能加放的</span></label><button class="iconOnly" data-dismiss aria-label="关闭筛选"><svg aria-hidden="true" class="glyph"><use href="#ic-close"/></svg><span class="closeWord">关闭</span></button></div>
+    <div class="minor">系列</div><div id="sources" class="choiceRow"></div>
+    <div id="filterFields6"><label class="selectRow">场景<span><select id="curation" aria-label="使用场景"></select><svg aria-hidden="true" class="glyph"><use href="#ic-down"/></svg></span></label>
+    <label class="selectRow">风格<span><select id="designStyle" aria-label="设计风格"></select><svg aria-hidden="true" class="glyph"><use href="#ic-down"/></svg></span></label>
+    <label class="selectRow">品牌<span><select id="brand" aria-label="品牌"></select><svg aria-hidden="true" class="glyph"><use href="#ic-down"/></svg></span></label>
+    <label class="selectRow">最大宽度<span><select id="maxW" aria-label="最大宽度"><option value="">不限</option><option value="0.6">60 cm</option><option value="1">100 cm</option><option value="1.5">150 cm</option><option value="2">200 cm</option><option value="2.5">250 cm</option><option value="3">300 cm</option></select><svg aria-hidden="true" class="glyph"><use href="#ic-down"/></svg></span></label>
+    <label class="selectRow">最大进深<span><select id="maxDepth" aria-label="最大进深">
+     <option value="">不限</option><option value="0.3">30 cm</option><option value="0.4">40 cm</option><option value="0.5">50 cm</option><option value="0.6">60 cm</option><option value="0.8">80 cm</option><option value="1">100 cm</option><option value="1.2">120 cm</option><option value="1.5">150 cm</option><option value="2">200 cm</option></select><svg aria-hidden="true" class="glyph"><use href="#ic-down"/></svg></span></label>
+    <label class="selectRow">排序<span><select id="sort" aria-label="排序"><option value="">推荐</option><option value="brand">按品牌</option><option value="narrow">宽度从小到大</option><option value="wide">宽度从大到小</option><option value="depth">进深从小到大</option><option value="low">高度从低到高</option></select><svg aria-hidden="true" class="glyph"><use href="#ic-down"/></svg></span></label></div>
+    <div class="pair"><button id="clearFilter">重置</button><button id="finishFilter" class="mainAct">查看结果</button></div>
+  </div>
+  <div id="groupChoices" hidden>
+    <label class="refine6"><select id="typeChoice" aria-label="细分款式"></select><svg aria-hidden="true" class="glyph"><use href="#ic-down"/></svg></label>
+    <label class="refine6"><select id="quickStyle" aria-label="按风格浏览"></select><svg aria-hidden="true" class="glyph"><use href="#ic-down"/></svg></label>
+  </div>
+  <div id="filterTags" hidden></div>
+  <div id="listHead" hidden><b>客厅清单</b><button id="saveList"><svg aria-hidden="true" class="glyph"><use href="#ic-download"/></svg>导出清单</button></div>
+  <div id="furnPalette" role="region" aria-label="家具列表" tabindex="0"></div>
+  <section id="tray9" class="tray9" aria-label="待对比的款式" hidden>
+    <div id="shortlist9" role="group" aria-label="点缩略图移出对比"></div>
+    <button id="start9" class="mainAct" type="button" aria-controls="compare9" aria-haspopup="dialog" disabled>开始对比</button>
+    <button id="exit9" type="button">退出</button>
+    <span id="say9" role="status"></span>
+  </section>
+  <div class="catalogFoot"><div class="fCount9"><span id="countItems" aria-live="polite" aria-atomic="true"></span><button id="openBrands9" aria-controls="makers9" aria-haspopup="dialog" title="按品牌查看家具"><svg aria-hidden="true" class="glyph"><use href="#ic-arrow-right"/></svg></button></div><span id="howTo">点击或拖入客厅</span>
+   <nav id="book6" hidden aria-label="家具翻页">
+    <button id="prev6" title="上一页" aria-label="上一页" aria-controls="furnPalette"><svg aria-hidden="true" class="glyph"><use href="#ic-stepLeft"/></svg></button>
+    <label id="jumper6" title="选择页码"><b id="page6"></b><svg aria-hidden="true" class="glyph"><use href="#ic-down"/></svg><select id="jump6" aria-label="跳转到指定页"></select></label>
+    <button id="next6" title="下一页" aria-label="下一页" aria-controls="furnPalette"><svg aria-hidden="true" class="glyph"><use href="#ic-stepRight"/></svg></button>
+   </nav></div>
+ </aside>
+ <button id="fab" class="mainAct" aria-controls="furnPanel" aria-label="打开家具库"><svg aria-hidden="true" class="glyph"><use href="#ic-sofa"/></svg><span>家具库</span><small>2,000</small></button>
+</main>
+<aside class="uiBox" id="pinBox" aria-label="已锁定的家具" hidden>
+    <div class="headLine"><b>已锁定的家具</b><button class="iconOnly" id="pinClose" aria-label="关闭锁定列表"><svg aria-hidden="true"><use href="#ic-close"/></svg><span class="closeWord">关闭</span></button></div>
+    <div id="pinRows"></div>
+    <button type="button" id="unpinAll">全部解锁</button>
+  </aside>
+  <div class="uiBox" id="sourceNote" hidden><svg aria-hidden="true"><use href="#ic-plan"/></svg><b id="sourceTitle"></b><button data-f="keep">存为副本</button><button data-f="return" title="返回我的草稿" aria-label="返回我的草稿"><span>返回草稿</span><svg aria-hidden="true"><use href="#ic-close"/></svg></button></div>
+
+  
+
+  <aside class="uiBox" id="furnLib" aria-label="布局方案" hidden>
+    <div class="headLine"><b>布局方案</b><button class="iconOnly" id="flClose" title="收起布局方案" aria-label="收起布局方案"><svg aria-hidden="true"><use href="#ic-close"/></svg><span class="closeWord">关闭</span></button></div>
+    <div id="planState"><i></i><span id="saveStatus" aria-live="polite"></span><span id="pieceCount"></span></div>
+    <form id="saveForm"><input id="planName" aria-label="方案名称" placeholder="方案名称" autocomplete="off" maxlength="32"><button type="submit" class="mainAct" id="saveAs">保存方案</button></form>
+    <div class="pair"><button data-f="update" id="updatePlan" hidden>更新原方案</button>
+      <button id="planLink" data-f="llink"><svg aria-hidden="true"><use href="#ic-share"/></svg>复制分享链接</button>
+    </div>
+    <div id="recordNote" role="status" hidden></div>
+    <div id="flImp" hidden>
+      <textarea id="flCode" aria-label="布局链接、分享码或 JSON" placeholder="粘贴布局链接、旧版分享码或 JSON" spellcheck="false" maxlength="150000"></textarea>
+      <input type="file" id="jsonInput" accept=".json,application/json" hidden>
+      <div class="pair"><button data-f="file">选择文件</button><button data-f="lok" class="mainAct">打开预览</button></div>
+    </div>
+    <button type="button" id="migrate9" aria-controls="transfer9" aria-haspopup="dialog"><svg aria-hidden="true" class="glyph"><use href="#ic-movehome"/></svg><span>迁移与备份</span><small>方案与收藏</small><svg aria-hidden="true" class="glyph"><use href="#ic-arrow-right"/></svg></button>
+    <div id="savedHeader"><b>已保存</b><span id="flNum"></span><em>仅此浏览器</em></div>
+    <div class="fllist" id="flList"></div>
+    <div class="planGrid fileOps">
+      <button data-f="limp" aria-controls="flImp" aria-expanded="false">导入布局</button>
+      <button data-f="export" title="下载可再次导入的 JSON 文件">导出文件</button>
+      <button data-f="reset">清空客厅</button>
+    </div>
+  </aside>
+  <dialog class="uiBox" id="linkDialog" aria-labelledby="shareTitle">
+    <div class="headLine"><b id="shareTitle">分享布局</b><button class="iconOnly" data-f="closeLink" aria-label="关闭分享"><svg aria-hidden="true"><use href="#ic-close"/></svg><span class="closeWord">关闭</span></button></div>
+    <div id="shareCard"></div>
+    <p>布局副本不包含后续修改。</p>
+    <input aria-label="布局分享链接" id="shareURL" readonly spellcheck="false">
+    <div class="pair"><button data-f="systemShare" id="nativeShare">系统分享</button><button data-f="copy" id="copyLink" class="mainAct">复制链接</button></div>
+    <div id="copyState" role="status"></div>
+  </dialog>
+
+<dialog class="uiBox" id="templateDialog" aria-labelledby="tplTitle">
+  <div class="headLine"><b id="tplTitle">选择客厅布局</b><button class="iconOnly" data-dismiss aria-label="关闭示例方案"><svg aria-hidden="true" class="glyph"><use href="#ic-close"/></svg><span class="closeWord">关闭</span></button></div>
+  <label id="keepPanel7" hidden><input type="checkbox" id="keepFinish7" checked><span>换布局时保留当前材质</span><small id="keepTag7"></small></label>
+  <div class="scenePicker10">
+   <section class="scenePreview10" aria-label="布局预览">
+    <div class="sceneBar10">
+     <div id="sceneModes10" role="group" aria-label="预览角度">
+      <button type="button" data-sheet10="studio" aria-pressed="true"><svg aria-hidden="true" class="glyph"><use href="#ic-cube"/></svg>立体图</button>
+      <button type="button" data-sheet10="plan" aria-pressed="false"><svg aria-hidden="true" class="glyph"><use href="#ic-plan2"/></svg>平面图</button>
+     </div>
+     <div id="sceneStep10" role="group" aria-label="浏览布局">
+      <button type="button" id="scenePrev10" title="上一套" aria-label="上一套布局"><svg aria-hidden="true" class="glyph"><use href="#ic-stepLeft"/></svg></button>
+      <span id="sceneNumber10"></span>
+      <button type="button" id="sceneNext10" title="下一套" aria-label="下一套布局"><svg aria-hidden="true" class="glyph"><use href="#ic-stepRight"/></svg></button>
+     </div>
+    </div>
+    <figure id="scenePhoto10" aria-label="客厅大图"><img id="scenePicture10" alt="" draggable="false"></figure>
+    <div id="sceneCopy10" aria-live="polite" aria-atomic="true">
+     <div><h3 id="sceneName10"></h3><span id="sceneStats10"></span></div>
+     <p id="sceneDescription10"></p>
+    </div>
+   </section>
+   <div id="templateGrid" role="group" aria-label="选择要预览的布局"></div>
+  </div>
+  <footer><button id="newBlank"><svg aria-hidden="true" class="glyph"><use href="#ic-plus"/></svg>空白客厅</button><span id="pickNote10">应用后可撤销，已保存的方案会保留。</span><button type="button" class="mainAct" id="applyScene10"><svg aria-hidden="true" class="glyph"><use href="#ic-check"/></svg>应用布局</button></footer>
+</dialog>
+<dialog class="uiBox" id="swapDialog" aria-labelledby="swapName">
+ <div class="headLine"><b id="swapName">替换家具</b><button data-dismiss class="iconOnly" aria-label="关闭替换"><svg aria-hidden="true" class="glyph"><use href="#ic-close"/></svg><span class="closeWord">关闭</span></button></div>
+ <p id="swapHelp"></p>
+ <div class="swapTools6">
+  <label class="searchFurniture"><svg aria-hidden="true" class="glyph"><use href="#ic-search"/></svg><input id="swapSearch" type="search" maxlength="65" placeholder="搜索替换款或品牌" aria-label="搜索替换款或品牌" autocomplete="off"></label>
+  <label class="refine6"><select id="swapOrder" aria-label="替换款排序"><option value="fit">尺寸接近</option><option value="brand">品牌优先</option><option value="style">同风格优先</option><option value="width">窄款优先</option></select><svg aria-hidden="true" class="glyph"><use href="#ic-down"/></svg></label>
+ </div>
+ <div id="swapList"></div>
+</dialog>
+<dialog class="uiBox" id="product" aria-labelledby="detailName">
+ <div class="productClose"><button class="iconOnly closeCard" data-dismiss aria-label="关闭家具详情"><svg aria-hidden="true" class="glyph"><use href="#ic-close"/></svg><span class="closeWord">关闭</span></button></div>
+ <div id="productStage"><div id="pVista"></div><span id="productId6" title="家具编号，可在家具库搜索"></span><div class="turnHint"><svg aria-hidden="true" class="glyph"><use href="#ic-circle"/></svg>拖动旋转</div><div class="pMagnify9" role="group" aria-label="商品视角"><button id="pSmaller9" type="button" title="缩小模型" aria-label="缩小模型"><svg aria-hidden="true" class="glyph"><use href="#ic-minus"/></svg></button><button id="pReset9" type="button" title="重置模型视角和比例" aria-label="重置模型视角和比例">100%</button><button id="pBigger9" type="button" title="放大模型" aria-label="放大模型"><svg aria-hidden="true" class="glyph"><use href="#ic-plus"/></svg></button></div></div>
+ <div class="productText">
+   <div class="pLine9"><div id="pBrand"></div><button id="pCompare9" type="button" aria-pressed="false"><svg aria-hidden="true" class="glyph"><use href="#ic-compare9"/></svg><span>加入对比</span></button></div>
+   <h2 id="detailName"></h2>
+   <div id="productModel"></div>
+   <p id="designerName"></p>
+   <p id="productIntro"></p>
+   <div class="minor">参考尺寸</div>
+   <div id="productSize"></div>
+   <div class="minor">模拟配色<span id="colorName"></span></div>
+   <div class="swatches" id="pColors" role="group" aria-label="模拟配色"></div>
+   <p id="modelNote"></p>
+   <a id="sourceLink" href="#" target="_blank" rel="noopener noreferrer">品牌产品资料</a>
+   <div class="productButtons">
+    <button id="pTry" type="button" title="在当前客厅里试摆，可换款和换位置"><svg aria-hidden="true" class="glyph"><use href="#ic-eye"/></svg>试摆</button>
+    <button id="pReplace" hidden>替换选中</button>
+    <button class="mainAct" id="pAdd"><svg aria-hidden="true" class="glyph"><use href="#ic-plus"/></svg>放入客厅</button>
+    <button id="pFav" aria-label="收藏家具" aria-pressed="false"><svg aria-hidden="true" class="glyph"><use href="#ic-heart"/></svg><span class="cmd">收藏</span></button>
+   </div>
+ </div>
+</dialog>
+<dialog id="compare9" class="uiBox" aria-labelledby="title9">
+ <header class="cHead9">
+   <div><h2 id="title9">家具对比</h2><span id="size9"></span></div>
+   <button id="more9" type="button"><svg aria-hidden="true" class="glyph"><use href="#ic-plus"/></svg>继续挑选</button>
+   <button id="close9" type="button" aria-label="退出对比"><svg aria-hidden="true" class="glyph"><use href="#ic-close"/></svg>关闭</button>
+ </header>
+ <nav class="cNav9" aria-label="模型视角">
+  <div class="cScale9" role="group" aria-label="模型比例">
+    <button id="relative9" type="button" aria-pressed="true">同一比例</button>
+    <button id="solo9" type="button" aria-pressed="false">单件放大</button>
+  </div>
+  <div class="cDirection9" role="group" aria-label="同步旋转模型">
+   <span><svg aria-hidden="true" class="glyph"><use href="#ic-circle"/></svg>同步旋转</span><button id="ccw9" type="button" title="左转 30°" aria-label="左转 30 度"><svg aria-hidden="true" class="glyph"><use href="#ic-stepLeft"/></svg></button>
+   <button id="front9" type="button" title="恢复初始角度" aria-label="恢复初始角度">30°</button>
+   <button id="cw9" type="button" title="右转 30°" aria-label="右转 30 度"><svg aria-hidden="true" class="glyph"><use href="#ic-stepRight"/></svg></button>
+  </div>
+ </nav>
+ <div id="lineup9" role="region" tabindex="0" aria-label="家具模型、尺寸及配色对比"></div>
+ <footer class="cFoot9">
+  <div id="pair9" hidden><button id="previous9" type="button" aria-label="对比上一款"><svg aria-hidden="true" class="glyph"><use href="#ic-stepLeft"/></svg></button><span id="range9" aria-live="polite"></span><button id="following9" type="button" aria-label="对比下一款"><svg aria-hidden="true" class="glyph"><use href="#ic-stepRight"/></svg></button></div>
+  <p>按参考尺寸估算客厅空位。试摆时可移动、换色或换款。</p>
+  <div class="sideOps9">
+   <button id="clear9" type="button">清空对比</button>
+   <button id="shareCompare9" type="button" aria-label="分享家具对比" aria-haspopup="dialog"><svg aria-hidden="true" class="glyph"><use href="#ic-share"/></svg>分享<span>对比</span></button>
+  </div>
+ </footer>
+</dialog>
+<dialog id="transfer9" class="uiBox" aria-labelledby="carryTitle9">
+ <div class="headLine"><b id="carryTitle9">迁移与备份</b><button type="button" class="iconOnly" data-dismiss aria-label="关闭迁移与备份"><svg aria-hidden="true" class="glyph"><use href="#ic-close"/></svg><span class="closeWord">关闭</span></button></div>
+ <p>换网址或设备时，在旧站导出方案包，再到新站导入。文件只在本机处理。</p>
+ <section class="backup9">
+  <div id="stash9"></div>
+  <div class="pair">
+   <button id="export9" type="button"><svg aria-hidden="true" class="glyph"><use href="#ic-download"/></svg>导出方案包</button>
+   <button id="import9" class="mainAct" type="button"><svg aria-hidden="true" class="glyph"><use href="#ic-folder"/></svg>导入方案包</button>
+  </div>
+  <input id="load9" type="file" accept=".json,application/json" hidden>
+ </section>
+ <div id="summary9" hidden>
+  <h3>将添加到「我的方案」</h3>
+  <div id="contents9"></div>
+  <p>原草稿和已保存内容会保留。导入的草稿会另存为一份方案。</p>
+  <div class="pair"><button type="button" id="stop9">取消</button><button type="button" id="commit9" class="mainAct">确认合并</button></div>
+ </div>
+ <div id="result9" role="status" aria-live="polite"></div>
+ <button id="openDraft9" type="button" class="mainAct" hidden>预览导入的草稿</button>
+ <button id="backPlans9" type="button"><svg aria-hidden="true" class="glyph"><use href="#ic-stepLeft"/></svg>返回我的方案</button>
+</dialog>
+<dialog id="makers9" class="uiBox" aria-labelledby="brandsTitle9">
+ <div class="makersHead9">
+   <div class="headLine"><b id="brandsTitle9">品牌图录</b><span id="brandNum9"></span><button class="iconOnly" data-dismiss aria-label="关闭品牌图录"><svg aria-hidden="true" class="glyph"><use href="#ic-close"/></svg><span class="closeWord">关闭</span></button></div>
+   <div class="makeFind9">
+    <label class="searchFurniture"><svg aria-hidden="true" class="glyph"><use href="#ic-search"/></svg><input type="search" id="findMaker9" aria-label="查找品牌、家具、型号或设计师" placeholder="品牌、家具、型号或设计师" autocomplete="off" maxlength="70"></label>
+    <button type="button" id="allNames9" class="mainAct">全部品牌款</button>
+   </div>
+ </div>
+ <div id="makerBody9" tabindex="0" role="region" aria-label="品牌目录">
+  <div id="curated9"></div>
+  <div class="indexMark9"><b id="makeLetters9">品牌索引</b><span id="matches9" aria-live="polite">A — Z</span></div>
+  <div id="names9"></div>
+  <section id="makerPieces9" aria-label="匹配的家具" hidden></section>
+ </div>
+</dialog>
+
+<dialog class="uiBox" id="helpDialog" aria-labelledby="helpTitle">
+ <div class="headLine"><b id="helpTitle">操作指南</b><button class="iconOnly" data-dismiss aria-label="关闭操作指南"><svg aria-hidden="true" class="glyph"><use href="#ic-close"/></svg><span class="closeWord">关闭</span></button></div>
+ <p>在「全屋」里，按住家具就能移动。选中一件家具后，下方可以转向、调大小、换款和改色。点「完成」收起编辑栏。</p>
+ <div class="manual">
+  <p><b>换布局</b>点方案名旁的「换布局」，选择方案，切换「立体图」和「平面图」对照。点「应用布局」后才会更换，原布置可撤销。也可以选「空白客厅」从头布置。</p>
+  <p><b>观察客厅</b>电视墙和另一侧实墙保持全高。如果家具被墙挡住，在「设置」中换一个客厅视角，或用俯视图摆放。电脑上可以拖动家具库边缘调整宽度，双击还原。</p>
+  <p><b>自由调色</b>点击「材质」里的「调色」，或选中一件家具后点「调色」。也可以按 Shift + U 直接进入。拖动色板和色相条，或输入色号、HSB、RGB、HSL 数值。「吸色」取画面里看到的颜色。点「刷色」，再点另一件家具或客厅表面，可以套用同一色号。点「收藏」把颜色留在本机。可继续点选其他家具或客厅表面，最后一起应用。锁定的家具需先解锁。</p>
+  <p><b>客厅材质</b>点「材质」或按 U。点房间里的表面或选择部位，试用样片、调色和光泽。「墙面」可分开编辑挂画墙和对面墙。「搭配」提供整套方案。「看空房」暂时隐藏家具，小屏幕点「大图」可收起选项。「原材质」与「调整后」可以对照。点「应用材质」保存修改，或点「取消」返回。预览时的光线和视角不会改动方案。更换家具布局时，勾选「保留当前材质」可继续使用自选搭配。</p>
+  <p><b>智能布置</b>选择会客、留白、阅读或影音，试摆时可设置通道宽度、茶几间距并固定家具。点「原布置」对照，确认后再应用。没有家具时会配齐一套。</p>
+  <p><b>场景套组</b>选咖啡角、茶席或音乐角等搭配，可增减单件或换个位置。默认「原位加放」不动原家具。「少量挪动」最多移动 3 件来留出通道，点移动清单里的「固定」可保留某件原位。「整体重排」仅调整未固定的家具。进入手动精调可整组拖动。</p>
+  <p><b>一句话调整</b>可输入「茶几离沙发 40 厘米，单椅朝向茶几」「沙发旁加一盏落地灯」或「把茶几换成窄条双层茶几」。指令在本机按规则处理。</p>
+  <p><b>精调和多选</b>选一件家具，点「精调」。可改墙距、转动手柄、对齐或等距排列。点「多选」后逐件选择，再拖动整组。电脑上也可按住 Shift 点击另一件家具。</p>
+  <p><b>添加家具</b>点图片或「添加」放入客厅，也可以直接拖到想摆的位置。拖入途中按 R 右转 15°，Shift + R 左转 15°，按住 Alt 暂停吸附。手机上可拖动加号，或长按图片再拖动。点名称看中文介绍、尺寸和配色，点「试摆」在自己的客厅里逐款比较。已有地毯时可另加一张，也可预览替换。品牌款还可以查看原型号和产品资料。</p>
+  <p><b>对比家具</b>点家具库的「对比」，选择 2 至 4 款，再点「开始对比」。拖动任一模型让几款家具一起转动。选择「同一比例」看实际大小的差别，选择「单件放大」看细节。对比中可以换颜色，点「试摆」回到当前客厅看效果。点选中的缩略图可移出对比。</p>
+  <p><b>查找款式</b>电脑点左侧「品牌」，手机点家具库下方的「51 个品牌」，按中文名、原型号或设计师查询。点「32 类」按图片查找。选「兴趣」可看到乐器、健身、游戏、亲子与宠物等类别。「上新」收录这次新增的 1,600 款。选一个分类后，可按细分款式和风格查找。「筛选」可限定场景、品牌、宽度和进深。勾选「只看能加放的」，按原尺寸横放和竖放估算空位，保留已有家具的位置。旋转斜放、替换和缩小后的可能性不计入。点底部页码可跳页，点「速览」一屏看更多。点爱心收藏。</p>
+  <p><b>对照视图</b>在全屋图中点「客厅」标签，沿当前视角进入近景。点顶栏「全屋」返回，旋转角度保持一致。全屋俯视和客厅平面也保持同一方向。</p>
+  <p><b>移动视角</b>在「选择」模式下拖空白处旋转，切到「平移」后拖动画面。滚轮或双指缩放。「聚焦」放大客厅，「复位」还原视角。</p>
+  <p><b>摆放范围</b>家具须完整放在客厅边界内。外侧窗前的区域是阳台。红色轮廓说明越界或有重叠，松手后会回到可用位置。开启「吸附」时优先与附近家具或边界对齐，其余位置按 5 厘米网格移动。</p>
+  <p><b>细调家具</b>左转、右转每次 15°，也可直接输入角度和比例。点家具名旁的「参数」可调整坐标。锁定后可以在「已摆放」里解锁。</p>
+  <p><b>光线与配色</b>点「设置」可换界面配色、调整灯光和房间标注。点「展示」播放全屋和客厅的光影变化，点「存图」保存当前视角的 PNG 图片。</p>
+  <p><b>切换布局</b>点左上角的布局名称，可以选一套示例或从空白客厅开始。更换布局后可用「撤销」返回。</p>
+  <p><b>迁移与备份</b>换网址、浏览器或设备时，在旧站打开「方案」里的「迁移与备份」，导出一个方案包。再到新站同一位置导入。已有的方案和草稿会保留，重复的收藏会自动合并。</p>
+  <p><b>保存布局</b>草稿自动存在本机浏览器中。点顶栏「方案」可另存、导入或导出文件。「分享」可以复制当前布局的链接或分享码。</p>
+ </div>
+ <div id="keyGrid"></div>
+ <p class="fine">家具均为布置示意模型，配色用于搭配预览。品牌产品的实际尺寸、材质与饰面请以厂商资料为准。</p>
+</dialog>
+<div id="dragGhost" hidden></div>
+</div>
+<section id="showroom" role="dialog" aria-modal="true" aria-label="客厅方案展示" hidden>
+ <div class="showLine">
+  <div class="showName"><em>Living <i>Lab</i></em><span></span><b id="showName"></b></div>
+  <button id="endShow" aria-label="返回布置" title="返回布置 · Esc"><svg aria-hidden="true" class="glyph"><use href="#ic-return"/></svg><span>返回布置</span></button>
+ </div>
+ <div id="playPanel">
+  <button id="showPlay" aria-label="暂停" title="暂停 · 空格"><svg aria-hidden="true" class="glyph"><use href="#ic-pause"/></svg><span class="cmd">暂停</span></button>
+  <div class="chapters">
+   <div id="chapterLinks">
+    <button data-point="0">全屋</button>
+    <button data-point="8">日光</button>
+    <button data-point="16">黄昏</button>
+    <button data-point="24">夜幕</button>
+   </div>
+   <input id="playhead" type="range" min="0" max="24" step=".05" value="0" aria-label="展示进度">
+  </div>
+  <output id="showClock" for="playhead" aria-live="off">00:00</output>
+ </div>
+</section>
+<div id="veil"><div class="brandLoad">Living Lab</div><div class="loadStripe"></div></div>
+<script>
+ addEventListener('error',function(e){if(!window.__ready){document.body.classList.add('ready');document.querySelector('#notice').hidden=false;}});
+</script>
+<noscript><main><h1>Living Lab</h1><p>请在浏览器中启用 JavaScript，以载入三维户型和编辑器。</p></main></noscript>
+<script type="module" src="./assets/studio.js?v=f3b012bb5d" onerror="document.body.classList.add('ready');document.querySelector('#notice').hidden=false"></script>
+</body>
+</html>
